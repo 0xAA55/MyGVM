@@ -1,0 +1,314 @@
+//Microsoft Developer Studio generated resource script.
+//
+#include "resource.h"
+
+#define APSTUDIO_READONLY_SYMBOLS
+/////////////////////////////////////////////////////////////////////////////
+//
+// Generated from the TEXTINCLUDE 2 resource.
+//
+#define APSTUDIO_HIDDEN_SYMBOLS
+#include "windows.h"
+#undef APSTUDIO_HIDDEN_SYMBOLS
+#include "resource.h"
+
+/////////////////////////////////////////////////////////////////////////////
+#undef APSTUDIO_READONLY_SYMBOLS
+
+/////////////////////////////////////////////////////////////////////////////
+// Chinese (P.R.C.) resources
+
+#if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_CHS)
+#ifdef _WIN32
+LANGUAGE LANG_CHINESE, SUBLANG_CHINESE_SIMPLIFIED
+#pragma code_page(936)
+#endif //_WIN32
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Menu
+//
+
+IDC_MYGVM MENU DISCARDABLE 
+BEGIN
+    POPUP "&File"
+    BEGIN
+        MENUITEM "&Open\tCtrl+O",               IDM_OPEN
+        MENUITEM SEPARATOR
+        MENUITEM "E&xit\tAlt+F4",               IDM_EXIT
+    END
+    POPUP "&Run"
+    BEGIN
+        MENUITEM "&Run/Stop\tF5",               IDM_RUN
+        MENUITEM "R&eset\tF8",                  IDM_RESET
+        MENUITEM SEPARATOR
+        MENUITEM "&Break\tCtrl+Break",          IDM_BREAK
+        MENUITEM "&Continue",                   IDM_CONTINUE
+        MENUITEM SEPARATOR
+        MENUITEM "&Options\tCtrl+K",            IDM_OPTIONS
+    END
+    POPUP "&Cheat"
+    BEGIN
+        MENUITEM "金山游调\tNum *",             IDM_TIAO
+    END
+    POPUP "&Help"
+    BEGIN
+        MENUITEM "&About",                      IDM_ABOUT
+    END
+    MENUITEM "",                            IDM_STATE, GRAYED
+END
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Accelerator
+//
+
+IDC_MYGVM ACCELERATORS MOVEABLE PURE 
+BEGIN
+    "K",            IDM_OPTIONS,            VIRTKEY, CONTROL, NOINVERT
+    "O",            IDM_OPEN,               VIRTKEY, CONTROL, NOINVERT
+    VK_F5,          IDM_RUN,                VIRTKEY, NOINVERT
+    VK_F8,          IDM_RESET,              VIRTKEY, NOINVERT
+    VK_MULTIPLY,    IDM_TIAO,               VIRTKEY, NOINVERT
+    VK_PAUSE,       IDM_BREAK,              VIRTKEY, CONTROL, NOINVERT
+END
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Dialog
+//
+
+IDD_ABOUTBOX DIALOG DISCARDABLE  22, 17, 187, 41
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "About"
+FONT 8, "Tahoma"
+BEGIN
+    ICON            IDI_MYGVM,IDC_MYICON,14,9,20,20
+    LTEXT           "MyGVM Version 1.0",IDC_STATIC,49,10,81,8,SS_NOPREFIX
+    LTEXT           "CopyLeft acme, 2008",IDC_STATIC,49,20,81,8
+    DEFPUSHBUTTON   "OK",IDOK,150,5,30,15,WS_GROUP
+END
+
+IDD_OPTIONS DIALOG DISCARDABLE  0, 0, 187, 94
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Options"
+FONT 8, "Tahoma"
+BEGIN
+    LTEXT           "变速齿轮 (0-10000)\n(1000=Normal)",IDC_STATIC,5,5,95,20
+    EDITTEXT        IDC_DELAYTIME,5,25,85,11,ES_AUTOHSCROLL | ES_NUMBER
+    GROUPBOX        "ReleaseKey() mode",IDC_STATIC,105,5,80,35
+    CONTROL         "GVM1",IDC_RADIO1,"Button",BS_AUTORADIOBUTTON,110,15,70,
+                    10
+    CONTROL         "GVM2",IDC_RADIO2,"Button",BS_AUTORADIOBUTTON,110,25,70,
+                    10
+    CONTROL         "Play Sound",IDC_CHKSOUND,"Button",BS_AUTOCHECKBOX | 
+                    WS_TABSTOP,5,40,50,10
+    DEFPUSHBUTTON   "OK",IDOK,110,75,35,14
+    PUSHBUTTON      "Cancel",IDCANCEL,150,75,35,14
+END
+
+IDD_TIAO DIALOG DISCARDABLE  0, 0, 367, 246
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "金山游调"
+FONT 8, "Tahoma"
+BEGIN
+    LTEXT           "Search:",IDC_STATIC,5,5,25,10
+    EDITTEXT        IDC_TXTSEARCH,35,5,65,12,ES_AUTOHSCROLL
+    LTEXT           "Type:",IDC_SEARCHTYPE,105,5,55,10
+    DEFPUSHBUTTON   "Search",IDOK,160,5,30,15
+    PUSHBUTTON      "New",IDC_SEARCHNEW,265,5,30,15
+    PUSHBUTTON      "Clear",IDC_SEARCHCLEAR,230,5,30,15
+    PUSHBUTTON      "Delete",IDC_SEARCHDEL,300,5,30,15
+    PUSHBUTTON      "Close",IDCANCEL,335,5,30,15
+    CONTROL         "Tab1",IDC_TAB1,"SysTabControl32",WS_TABSTOP,5,20,355,15
+    CONTROL         "List1",IDC_LSTSEARCHRET,"SysListView32",LVS_REPORT | 
+                    LVS_NOSORTHEADER | WS_BORDER | WS_TABSTOP,5,35,355,110
+    PUSHBUTTON      "Add Watch",IDC_ADDWATCH,5,150,40,15
+    PUSHBUTTON      "Add Lock",IDC_ADDJSYT,50,150,40,15
+    PUSHBUTTON      "Delete",IDC_DELJSYT,95,150,40,15
+    PUSHBUTTON      "Clear",IDC_CLEARJSYT,140,150,40,15
+    CONTROL         "List2",IDC_LSTLOCK,"SysListView32",LVS_REPORT | 
+                    LVS_SINGLESEL | LVS_NOSORTHEADER | WS_BORDER | 
+                    WS_TABSTOP,5,170,355,70
+    PUSHBUTTON      "Edit",IDC_SEARCHEDIT,195,5,30,15
+    PUSHBUTTON      "Load",IDC_LOADJSYT,265,150,30,15
+    PUSHBUTTON      "Append",IDC_LOADJSYT2,300,150,30,15
+    PUSHBUTTON      "Save",IDC_SAVEJSYT,335,150,30,15
+END
+
+IDD_TIAO2 DIALOG DISCARDABLE  0, 0, 157, 81
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+FONT 8, "Tahoma"
+BEGIN
+    LTEXT           "Address",IDC_STATIC,5,5,30,10
+    EDITTEXT        IDC_TXTADDR,35,5,65,12,ES_AUTOHSCROLL
+    LTEXT           "Value",IDC_STATIC,5,20,30,10
+    EDITTEXT        IDC_TXTVAL,35,20,65,12,ES_AUTOHSCROLL
+    LTEXT           "Name",IDC_STATIC,5,35,30,10
+    EDITTEXT        IDC_TXTNAME,35,35,65,12,ES_AUTOHSCROLL
+    LTEXT           "Type",IDC_STATIC,5,50,30,10
+    COMBOBOX        IDC_CMBTYPE,35,50,65,12,CBS_DROPDOWNLIST | WS_VSCROLL | 
+                    WS_TABSTOP
+    GROUPBOX        "Type",IDC_STATIC,105,5,50,55
+    CONTROL         "Byte",IDC_CHECK1,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,
+                    110,15,40,11
+    CONTROL         "Integer",IDC_CHECK2,"Button",BS_AUTOCHECKBOX | 
+                    WS_TABSTOP,110,25,40,10
+    CONTROL         "Long",IDC_CHECK3,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,
+                    110,35,40,10
+    CONTROL         "Float",IDC_CHECK4,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,
+                    110,45,40,10
+    DEFPUSHBUTTON   "OK",IDOK,90,65,30,15
+    PUSHBUTTON      "Cancel",IDCANCEL,125,65,30,15
+END
+
+
+#ifdef APSTUDIO_INVOKED
+/////////////////////////////////////////////////////////////////////////////
+//
+// TEXTINCLUDE
+//
+
+2 TEXTINCLUDE DISCARDABLE 
+BEGIN
+    "#define APSTUDIO_HIDDEN_SYMBOLS\r\n"
+    "#include ""windows.h""\r\n"
+    "#undef APSTUDIO_HIDDEN_SYMBOLS\r\n"
+    "#include ""resource.h""\r\n"
+    "\0"
+END
+
+3 TEXTINCLUDE DISCARDABLE 
+BEGIN
+    "\r\n"
+    "\0"
+END
+
+1 TEXTINCLUDE DISCARDABLE 
+BEGIN
+    "resource.h\0"
+END
+
+#endif    // APSTUDIO_INVOKED
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Icon
+//
+
+// Icon with lowest ID value placed first to ensure application icon
+// remains consistent on all systems.
+IDI_MYGVM               ICON    DISCARDABLE     "MyGVM.ICO"
+
+#ifndef _MAC
+/////////////////////////////////////////////////////////////////////////////
+//
+// Version
+//
+
+VS_VERSION_INFO VERSIONINFO
+ FILEVERSION 192,168,0,1
+ PRODUCTVERSION 192,168,0,1
+ FILEFLAGSMASK 0x3fL
+#ifdef _DEBUG
+ FILEFLAGS 0x1L
+#else
+ FILEFLAGS 0x0L
+#endif
+ FILEOS 0x40004L
+ FILETYPE 0x1L
+ FILESUBTYPE 0x0L
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "080404b0"
+        BEGIN
+            VALUE "Comments", "\0"
+            VALUE "CompanyName", "acme\0"
+            VALUE "FileDescription", "MyGVM Interpreter\0"
+            VALUE "FileVersion", "NC2000C\0"
+            VALUE "InternalName", "MyGVM\0"
+            VALUE "LegalCopyright", "CopyLeft acme, 2008\0"
+            VALUE "LegalTrademarks", "\0"
+            VALUE "OriginalFilename", "MyGVM.exe\0"
+            VALUE "PrivateBuild", "\0"
+            VALUE "ProductName", "MyGVM Interpreter\0"
+            VALUE "ProductVersion", "NC2000C\0"
+            VALUE "SpecialBuild", "\0"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x804, 1200
+    END
+END
+
+#endif    // !_MAC
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Bitmap
+//
+
+IDB_KEYBD               BITMAP  DISCARDABLE     "wqx0.bmp"
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// DESIGNINFO
+//
+
+#ifdef APSTUDIO_INVOKED
+GUIDELINES DESIGNINFO DISCARDABLE 
+BEGIN
+    IDD_OPTIONS, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 180
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 87
+    END
+
+    IDD_TIAO, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 360
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 239
+    END
+
+    IDD_TIAO2, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 150
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 74
+    END
+END
+#endif    // APSTUDIO_INVOKED
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// 24
+//
+
+1                       24      DISCARDABLE     "MyGVM.manifest"
+#endif    // Chinese (P.R.C.) resources
+/////////////////////////////////////////////////////////////////////////////
+
+
+
+#ifndef APSTUDIO_INVOKED
+/////////////////////////////////////////////////////////////////////////////
+//
+// Generated from the TEXTINCLUDE 3 resource.
+//
+
+
+/////////////////////////////////////////////////////////////////////////////
+#endif    // not APSTUDIO_INVOKED
+
