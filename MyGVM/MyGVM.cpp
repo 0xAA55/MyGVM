@@ -1278,7 +1278,7 @@ void CALLBACK tmrKey_Timer(
 	int i,j;
 	unsigned short keyMask;
 	keyMask=(tSet.nKeyMode==1)?0x1:0x8000;
-	memset(KeyStVB,0,256);
+	memset(KeyStVB,0,sizeof KeyStVB);
 	for(i=0;i<256;i++){
 		j=(nGVMVersion==2) ? KeyMap2[i] : KeyMap[i];
 		if(j){
