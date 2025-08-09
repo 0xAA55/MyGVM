@@ -1,3 +1,5 @@
 .vs
 out/
 intermediate/
+*.filters
+*.user
